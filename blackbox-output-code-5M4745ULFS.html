@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doraemon Fan Page</title>
+    <style>
+        /* --- General Theme Styling --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background-color: #e3f2fd; /* Light Blue Background */
+            color: #0d47a1; /* Dark Blue Text */
+            text-align: center;
+            overflow-x: hidden; /* Prevent scrollbars when balloons fly */
+        }
+
+        /* --- Header & Button --- */
+        header {
+            background-color: #2196f3; /* Doraemon Blue */
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 0px #0d47a1;
+        }
+
+        #celebrateBtn {
+            background-color: #ff5252; /* Red like his nose */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #b71c1c;
+            transition: transform 0.1s;
+            margin-top: 10px;
+        }
+
+        #celebrateBtn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #b71c1c;
+        }
+
+        /* --- Main Content --- */
+        .card {
+            background: white;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #2196f3;
+        }
+
+        .doraemon-img {
+            width: 200px;
+            height: 200px;
+            background-color: #2196f3;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: 5px solid white;
+        }
+
+        .birthday-box {
+            background-color: #bbdefb;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* --- Balloon Animation Styles --- */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: red;
+            opacity: 0.9;
+            z-index: 50;
+            animation: flyUp 10s linear forwards;
+        }
+
+        /* The little string on the balloon */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @keyframes flyUp {
+            0% {
+                bottom: -100px;
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(20px);
+            }
+            50% {
+                transform: translateX(-20px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+            100% {
+                bottom: 120vh; /* Fly off the top of the screen */
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Doraemon</h1>
+        <button id="celebrateBtn">🎉 Celebrate Birthday! 🎉</button>
+    </header>
+
+    <div class="card">
+        <!-- Placeholder for image -->
+        <div class="doraemon-img">
+            🤖
+        </div>
+        
+        <h2>The Best Robot Cat</h2>
+        <p>Doraemon is a cat-like robot who travels back in time to help Nobita.</p>
+        
+        <div class="birthday-box">
+            📅 Birthday: June 444
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('celebrateBtn');
+        const colors = ['#ff5252', '#ffeb3b', '#4caf50', '#2196f3', '#9c27b0', '#ff9800'];
+
+        btn.addEventListener('click', function() {
+            // Start the loop for 44 seconds (44000 milliseconds)
+            const duration = 44000; 
+            const intervalTime = 300; // Create a balloon every 300ms
+
+            let startTime = Date.now();
+
+            const balloonInterval = setInterval(() => {
+                // Check if 44 seconds have passed
+                if (Date.now() - startTime > duration) {
+                    clearInterval(balloonInterval);
+                    return;
+                }
+                createBalloon();
+            }, intervalTime);
+        });
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+
+            // Random Color
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.backgroundColor = randomColor;
+
+            // Random Horizontal Position (0% to 90% of screen width)
+            const randomLeft = Math.floor(Math.random() * 90);
+            balloon.style.left = randomLeft + '%';
+
+            // Random Animation Duration (speed)
+            const randomDuration = 5 + Math.random() * 5; // Between 5 and 10 seconds
+            balloon.style.animationDuration = randomDuration + 's';
+
+            document.body.appendChild(balloon);
+
+            // Remove balloon from memory after it flies off screen
+            setTimeout(() => {
+                balloon.remove();
+            }, randomDuration * 1000);
+        }
+    </script>
+
+</body>
+</html>
